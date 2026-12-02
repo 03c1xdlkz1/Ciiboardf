@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Ciiboardf</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="window">
+      <header class="titlebar">
+        <div class="title-brand"><span class="brand-icon"><i></i><i></i></span><b>Ciiboardf</b><span class="build-tag">DESKTOP PREVIEW</span></div>
+        <div class="titlebar-center">Your island. Everything you do.</div>
+        <div class="window-actions">
+          <button data-window="minimize" aria-label="Minimize">−</button>
+          <button data-window="maximize" aria-label="Maximize">□</button>
+          <button class="close-window" data-window="close" aria-label="Close">×</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <div class="island-mini">
+            <div class="puff" id="puff">☁<small>zZz</small></div>
+            <div class="mini-track"><span class="equalizer"><i></i><i></i><i></i><i></i></span><b id="miniTitle">On My Way</b><small>Alan Walker · Spotify</small></div>
+            <button class="mini-play" id="miniPlay" aria-label="Pause">Ⅱ</button>
+          </div>
+
+          <div class="nav-caption">YOUR ISLAND</div>
+          <nav class="side-nav" aria-label="Island modules">
+            <button class="nav-item active" data-view="now"><span>♫</span>Now <kbd>1</kbd></button>
+            <button class="nav-item" data-view="clipboard"><span>▤</span>Clipboard <b class="nav-count">4</b></button>
+            <button class="nav-item" data-view="notes"><span>☷</span>Notes & To-do</button>
+            <button class="nav-item" data-view="bookmarks"><span>☆</span>Bookmarks</button>
+            <button class="nav-item" data-view="friends"><span>♡</span>Friends <i class="nav-online"></i></button>
+            <button class="nav-item" data-view="garden"><span>♧</span>Garden</button>
+          </nav>
+
+          <div class="side-separator"></div>
+          <button class="nav-item utility-item" id="openDrop"><span>↥</span>Share files</button>
+          <button class="nav-item utility-item" id="openCapture"><span>▣</span>Capture region</button>
+          <button class="nav-item utility-item" id="toggleKeyboard"><span>⌨</span>Virtual keyboard</button>
+          <div class="sidebar-bottom">
+            <div class="storage-label"><span>Clipboard memory</span><b>18%</b></div>
+            <div class="storage-track"><i></i></div>
+            <button class="profile-button"><span class="profile-avatar">A</span><span><b>Alex Morgan</b><small>Free plan</small></span><span class="more">···</span></button>
+          </div>
+        </aside>
+
+        <main class="main-content">
+          <div class="app-toolbar">
+            <div class="breadcrumbs"><span>ISLAND</span><b>/</b><strong id="currentSection">Now playing</strong></div>
+            <div class="toolbar-actions">
+              <span class="privacy-indicator"><i></i> Private by default</span>
+              <button class="toolbar-button" id="themeToggle" aria-label="Toggle theme">☼</button>
+              <button class="toolbar-button keyboard-shortcut" id="toolbarKeyboard">⌨ <span>Keyboard</span></button>
+              <button class="share-button" id="toolbarShare">↥ <span>Share</span></button>
+            </div>
+          </div>
+
+          <section class="view active" id="view-now">
+            <div class="view-heading">
+              <div><div class="eyebrow">WEDNESDAY, DECEMBER 2</div><h1>Your island, in sync.</h1><p>Music, ideas and the people you care about — right here.</p></div>
+              <button class="status-button"><i></i> All systems ready <span>⌄</span></button>
+            </div>
+            <div class="now-grid">
+              <article class="panel music-panel">
+                <div class="panel-topline"><span class="panel-label">NOW PLAYING</span><button class="more-button">···</button></div>
+                <div class="music-layout">
+                  <div class="album-art"><div class="album-sun"></div><div class="album-hill"></div><span>ON<br />MY WAY</span></div>
+                  <div class="track-details">
+                    <span class="source-label"><i></i> SPOTIFY CONNECTED</span>
+                    <h2 id="trackTitle">On My Way</h2><p id="trackArtist">Alan Walker · Sabrina Carpenter</p>
+                    <div class="progress-row"><div class="progress" id="trackProgress"><i></i></div><div class="track-times"><span id="currentTime">1:10</span><span id="duration">3:36</span></div></div>
+                    <div class="player-controls">
+                      <button aria-label="Shuffle">⤨</button><button data-track-step="-1" aria-label="Previous track">⏮</button><button class="play-button" id="playButton" aria-label="Pause">Ⅱ</button><button data-track-step="1" aria-label="Next track">⏭</button><button aria-label="Repeat">⟳</button>
+                    </div>
+                  </div>
+                  <div class="lyrics-panel"><div class="lyrics-heading"><b>Lyrics</b><span>LIVE SYNC <i></i></span></div><div class="lyrics-lines"><p>Hold me close till I get up</p><p class="lyric-current">Time is barely on our side</p><p>I don't wanna waste what's left</p><p>The storms we chase are leading us</p></div><div class="lyric-language">ENGLISH <span>⌄</span></div></div>
+                </div>
+                <div class="music-footer"><span>♪ Listening from this device</span><button id="lyricsToggle">Show lyrics on island <i class="switch on"></i></button></div>
+              </article>
+              <article class="panel agent-panel">
+                <div class="panel-topline"><span class="panel-label">AI AGENT ACTIVITY</span><span class="live-pill"><i></i> LIVE</span></div>
+                <div class="agent-request" id="agentRequest"><div class="agent-icon">⌘</div><div class="agent-copy"><b>Claude Code wants to run a command</b><span>auth-service <i>·</i> Bash</span><code>npm test -- --watch=false</code></div></div>
+                <div class="agent-buttons" id="agentButtons"><button class="reject-button" data-agent="reject">Reject</button><button class="approve-button" data-agent="approve">Approve command</button></div>
+                <div class="agent-done"><span class="done-icon">✓</span><div><b>Codex · landing</b><small>Build completed · 2 min ago</small></div><span class="done-label">DONE</span></div>
+              </article>
+            </div>
+            <div class="lower-grid">
+              <article class="panel activity-panel"><div class="panel-topline"><span class="panel-label">QUICK ACCESS</span><button class="text-button" data-open-view="clipboard">Open clipboard →</button></div><div class="quick-tiles"><button data-open-view="notes"><span class="tile-icon note-icon">☷</span><b>Quick note</b><small>Pick up where you left off</small></button><button id="quickShare"><span class="tile-icon send-icon">↗</span><b>Send a file</b><small>Code, link or local network</small></button><button data-open-view="friends"><span class="tile-icon friend-icon">♡</span><b>Friends & stories</b><small>2 new moments to see</small></button></div></article>
+              <article class="panel garden-widget"><div class="panel-topline"><span class="panel-label">YOUR GARDEN</span><button class="text-button" data-open-view="garden">Visit →</button></div><div class="garden-summary"><div class="plant-illustration">🪴</div><div><b>Little sprout</b><p>A little water goes a long way.</p><div class="water-meter"><i id="waterMeter"></i></div><small><span id="waterAmount">1.2</span> / 2 L today</small></div><button id="quickWater" aria-label="Water plant">💧</button></div></article>
+            </div>
+          </section>
+
+          <section class="view" id="view-clipboard">
+            <div class="view-heading"><div><div class="eyebrow">YOUR RECENT COPIES</div><h1>Clipboard</h1><p>Everything you copied, ready when you need it.</p></div><button class="primary-button" id="pasteText">＋ Add text</button></div>
+            <div class="panel clipboard-panel">
+              <div class="clipboard-tools"><div class="filter-pills"><button class="filter-pill active">All <span>4</span></button><button class="filter-pill">Work</button><button class="filter-pill">Design</button><button class="filter-pill">Personal</button></div><label class="search-box">⌕ <input id="clipSearch" placeholder="Search clipboard..." /></label></div>
+              <div class="clip-list" id="clipList">
+                <div class="clip-row" data-category="Work"><span class="clip-type text-type">Aa</span><div class="clip-copy"><b>Quarterly planning notes</b><small>Text · Work · 3 minutes ago</small></div><button class="pin-button">☆</button><button class="copy-button" data-copy="Quarterly planning notes">Copy</button><span class="clip-menu">···</span></div>
+                <div class="clip-row" data-category="Design"><span class="clip-type image-type">▧</span><div class="clip-copy"><b>Homepage inspiration.png</b><small>Screenshot · Design · 18 minutes ago</small></div><button class="pin-button">☆</button><button class="copy-button" data-copy="Homepage inspiration.png">Copy</button><span class="clip-menu">···</span></div>
+                <div class="clip-row" data-category="Work"><span class="clip-type file-type">PDF</span><div class="clip-copy"><b>hop-dong.pdf</b><small>File · 1.8 MB · Work · 1 hour ago</small></div><button class="pin-button">☆</button><button class="copy-button" data-copy="hop-dong.pdf">Copy</button><span class="clip-menu">···</span></div>
+                <div class="clip-row" data-category="Personal"><span class="clip-type link-type">↗</span><div class="clip-copy"><b>ciiboard.com/download</b><small>Link · Personal · Yesterday</small></div><button class="pin-button">☆</button><button class="copy-button" data-copy="https://ciiboard.com/download">Copy</button><span class="clip-menu">···</span></div>
+              </div>
+              <div class="clipboard-footer"><span>Stored in memory · Cleared when Ciiboardf closes</span><button class="text-button" id="clearClipboard">Clear all</button></div>
+            </div>
+          </section>
+
+          <section class="view" id="view-notes">
+            <div class="view-heading"><div><div class="eyebrow">A THOUGHT, BEFORE IT GOES</div><h1>Notes & To-do</h1><p>Small thoughts, safe on this device.</p></div><span class="saved-state" id="noteSaveState">● Saved locally</span></div>
+            <div class="notes-layout"><article class="panel note-paper"><div class="note-top"><span>QUICK NOTE <i></i></span><button class="more-button">···</button></div><textarea id="noteText" placeholder="Things to finish before the weekend."></textarea><div class="note-foot"><span>Autosaves on this device</span><span id="noteCharacters">0 characters</span></div></article><article class="panel todo-panel"><div class="panel-topline"><span class="panel-label">TO-DO LIST</span><span class="task-count" id="taskCount">1 / 3 done</span></div><p class="todo-intro">Things to finish before the weekend.</p><div class="todo-list" id="todoList"><label class="todo-row complete"><input type="checkbox" checked /><span class="custom-check">✓</span><span>So then when I'm finished</span></label><label class="todo-row"><input type="checkbox" /><span class="custom-check"></span><span>Review the new design</span></label><label class="todo-row"><input type="checkbox" /><span class="custom-check"></span><span>Send files to Lan</span></label></div><form class="add-task" id="addTaskForm"><span>＋</span><input id="newTask" placeholder="Add a task..." /><button>Add</button></form></article></div>
+          </section>
+
+          <section class="view" id="view-bookmarks">
+            <div class="view-heading"><div><div class="eyebrow">YOUR SHORTCUTS</div><h1>Bookmarks</h1><p>Your favorite places, one click away.</p></div><button class="primary-button" id="addBookmark">＋ Add bookmark</button></div>
+            <div class="bookmark-grid" id="bookmarkGrid"><button class="bookmark-card"><span class="bookmark-symbol purple">↗</span><b>Ciiboardf workspace</b><small>ciiboard.com · Pinned</small></button><button class="bookmark-card"><span class="bookmark-symbol blue">▣</span><b>Project files</b><small>Documents / Ciiboardf</small></button><button class="bookmark-card"><span class="bookmark-symbol peach">✦</span><b>Design inspiration</b><small>Saved yesterday</small></button><button class="bookmark-card add-bookmark-card" id="addBookmarkTile"><span>＋</span><b>Add a bookmark</b><small>Save a file or website</small></button></div>
+          </section>
+
+          <section class="view" id="view-friends">
+            <div class="view-heading"><div><div class="eyebrow">LITTLE MOMENTS, SHARED PRIVATELY</div><h1>Friends & stories</h1><p>Only your friends can see your stories. No public links.</p></div><button class="status-button"><i></i> 4 friends online</button></div>
+            <div class="friends-layout"><article class="panel friends-list-panel"><div class="panel-topline"><span class="panel-label">YOUR FRIENDS <b>4 / 20</b></span><button class="text-button">＋ Add friend</button></div><div class="friend-row"><span class="friend-avatar avatar-lan">LN<i></i></span><div><b>Lan Nguyen</b><small>Posted a photo · 2h</small></div><button class="friend-action" data-friend="Lan">Send Puff</button></div><div class="friend-row"><span class="friend-avatar avatar-minh">MT<i></i></span><div><b>Minh Tran</b><small>Deploy xong rồi 🚀 · 35m</small></div><button class="friend-action" data-friend="Minh">Send Puff</button></div><div class="friend-row"><span class="friend-avatar avatar-vy">VH<i></i></span><div><b>Vy Hoang</b><small>Posted a video · 5h</small></div><button class="friend-action" data-friend="Vy">Send Puff</button></div><div class="friend-row"><span class="friend-avatar avatar-khoa">KL</span><div><b>Khoa Ly</b><small>Available · 1h</small><button class="friend-action" data-friend="Khoa">Send Puff</button></div></div><div class="status-update"><input id="friendStatus" placeholder="What are you up to?" /><button id="postStatus">Share status</button></div></article>
+              <article class="panel story-panel"><div class="panel-topline"><span class="panel-label">LAN'S STORY</span><span class="story-expiry">EXPIRES IN 22H</span></div><div class="story-art"><div class="story-moon"></div><div class="story-mountain"></div><span>Somewhere, slowly. ✨</span></div><div class="story-viewers"><span class="stacked-avatars"><i>LN</i><i>MT</i><i>VH</i></span><span>3 friends viewed</span><button>View</button></div><div class="story-comments"><div><b>Minh</b><span>That view is unreal!</span></div><div><b>Vy</b><span>Next trip soon? 🌄</span></div></div><form class="story-reply" id="storyReplyForm"><input id="storyReply" maxlength="200" placeholder="Write a comment..." /><span id="replyCount">0/200</span><button aria-label="Send comment">↑</button></form><small class="story-privacy">♧ Only you and your friends can see this</small></article></div>
+          </section>
+
+          <section class="view" id="view-garden">
+            <div class="view-heading"><div><div class="eyebrow">A GENTLE DAILY REMINDER</div><h1>Your little garden</h1><p>Take care of yourself while you take care of your plants.</p></div><span class="garden-date">TODAY · 1.2 L WATER</span></div>
+            <div class="garden-scene panel"><div class="garden-sunlight"></div><div class="garden-large-plant">🪴</div><div class="garden-description"><span class="panel-label">DAY 08 · STILL GROWING</span><h2>Little sprout</h2><p>You're doing great. A little more water and it will bloom.</p><div class="garden-progress"><div><span>Daily water goal</span><b><span id="gardenWater">1.2</span> / 2 L</b></div><div class="water-meter"><i id="gardenMeter"></i></div></div><button class="primary-button" id="waterGarden">💧 Water your plant</button></div><div class="garden-leaves leaf-one"></div><div class="garden-leaves leaf-two"></div></div>
+          </section>
+
+          <footer class="app-footer"><span><i></i> Ciiboardf is running locally</span><span>Windows 10+ <b>·</b> v<span id="appVersion">1.0.0</span></span></footer>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="shareModal" aria-hidden="true"><section class="dialog share-dialog"><button class="dialog-close" data-close="shareModal">×</button><span class="eyebrow">QUICK SEND</span><h2 id="dropHeading">Drop files or text to share</h2><div class="send-options"><article class="send-option"><div class="option-icon">⌗</div><b>Share with a code</b><small>Up to 100 MB · Premium 2 GB</small><button id="createCode">Create a share code</button><strong id="shareCode"></strong></article><article class="send-option"><div class="option-icon">⌁</div><b>Send to this network</b><small>Direct transfer · Same Wi-Fi</small><div class="device-list"><button data-device="Office PC">Office PC <span>Available</span></button><button data-device="Lan's PC">Lan's PC <span>Available</span></button><button data-device="Living-room NUC">Living-room NUC <span>Available</span></button></div><div class="lan-compose"><input id="lanText" placeholder="Type a message..." /><button id="sendLan">Send</button></div><small id="lanResult"></small></article><article class="send-option"><div class="option-icon">♡</div><b>Send to a friend</b><small>Lan, Minh and Vy are online</small><button id="sendFriend">Send to Lan</button><strong id="friendSendResult"></strong></article></div></section></div>
+    <div class="modal-backdrop" id="captureModal" aria-hidden="true"><section class="dialog capture-dialog"><button class="dialog-close" data-close="captureModal">×</button><span class="eyebrow">SCREEN CAPTURE</span><h2>Select a region</h2><div class="capture-canvas"><div class="capture-selection"><span>640 × 420</span><button id="annotationTool">✎ Annotate</button></div></div><div class="capture-bottom"><span>Island hidden from screenshot</span><button class="primary-button" id="saveCapture">Save capture</button></div></section></div>
+    <div class="virtual-keyboard" id="virtualKeyboard" aria-hidden="true"><div class="keyboard-heading"><b>Virtual keyboard</b><button id="closeKeyboard">×</button></div><div class="key-row"><button>q</button><button>w</button><button>e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div><div class="key-row"><button>a</button><button>s</button><button>d</button><button>f</button><button>g</button><button>h</button><button>j</button><button>k</button><button>l</button></div><div class="key-row"><button>⇧</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button>m</button><button>⌫</button></div><div class="key-row"><button>123</button><button>🌐</button><button class="space-key">Space</button><button>Enter</button></div></div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="renderer.js"></script>
+  </body>
+</html>
