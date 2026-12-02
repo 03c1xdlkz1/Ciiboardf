@@ -9,10 +9,28 @@ const { createLanService } = require("./lan.cjs");
 let mainWindow;
 let normalBounds;
 let islandMode = false;
+let islandExpanded = false;
 let lanService;
 const hasSingleInstanceLock = app.requestSingleInstanceLock();
 
 if (!hasSingleInstanceLock) app.quit();
+
+function resizeIsland(height, width = 500) {
+  const display = screen.getDisplayMatching(normalBounds || mainWindow.getBounds());
+  const x = Math.round(display.workArea.x + (display.workArea.width - width) / 2);
+  const y = display.workArea.y + 8;
+  mainWindow.setSize(width, Math.min(height, display.workArea.height - 16));
+  mainWindow.setPosition(x, y);
+}
+
+function setIslandExpanded(expanded) {
+  if (!islandMode || !mainWindow || mainWindow.isDestroyed()) return "dashboard";
+  islandExpanded = expanded;
+  resizeIsland(expanded ? 90 : 64, expanded ? 500 : 320);
+  const mode = expanded ? "island-expanded" : "island";
+  emit("ciiboardf:window-mode", mode);
+  return mode;
+}
 
 function emit(channel, payload) {
   if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send(channel, payload);
@@ -73,16 +91,14 @@ async function toggleIslandMode() {
   if (!mainWindow || mainWindow.isDestroyed()) return "dashboard";
   if (!islandMode) {
     normalBounds = mainWindow.getBounds();
-    const display = screen.getPrimaryDisplay();
-    const width = 500;
-    mainWindow.setMinimumSize(380, 82);
+    mainWindow.setMinimumSize(320, 64);
     mainWindow.setResizable(false);
-    mainWindow.setSize(width, 82);
-    mainWindow.setPosition(Math.round(display.workArea.x + (display.workArea.width - width) / 2), display.workArea.y + 8);
+    resizeIsland(64, 320);
     mainWindow.setAlwaysOnTop(true, "screen-saver");
     mainWindow.setVisibleOnAllWorkspaces(true);
     mainWindow.setSkipTaskbar(true);
     islandMode = true;
+    islandExpanded = false;
   } else {
     mainWindow.setAlwaysOnTop(false);
     mainWindow.setVisibleOnAllWorkspaces(false);
@@ -91,6 +107,7 @@ async function toggleIslandMode() {
     mainWindow.setMinimumSize(860, 640);
     mainWindow.setBounds(normalBounds || { x: 80, y: 80, width: 1120, height: 780 });
     islandMode = false;
+    islandExpanded = false;
   }
   emit("ciiboardf:window-mode", islandMode ? "island" : "dashboard");
   return islandMode ? "island" : "dashboard";
@@ -137,21 +154,24 @@ ipcMain.handle("ciiboardf:window-action", async (event, action) => {
   const window = BrowserWindow.fromWebContents(event.sender);
   if (!window) return "dashboard";
   if (action === "keyboard-open" && islandMode) {
-    window.setSize(500, 420);
+    islandExpanded = true;
+    resizeIsland(420);
     emit("ciiboardf:window-mode", "island-keyboard");
     return "island-keyboard";
   }
   if (action === "keyboard-close" && islandMode) {
-    window.setSize(500, 82);
-    emit("ciiboardf:window-mode", "island");
-    return "island";
+    resizeIsland(90);
+    emit("ciiboardf:window-mode", "island-expanded");
+    return "island-expanded";
   }
   if (action === "minimize") window.minimize();
   if (action === "maximize") window.isMaximized() ? window.unmaximize() : window.maximize();
   if (action === "close") window.close();
   if (action === "island") return toggleIslandMode();
+  if (action === "island-expand") return setIslandExpanded(true);
+  if (action === "island-collapse") return setIslandExpanded(false);
   if (action === "dashboard" && islandMode) return toggleIslandMode();
-  return islandMode ? "island" : "dashboard";
+  return islandMode ? (islandExpanded ? "island-expanded" : "island") : "dashboard";
 });
 
 ipcMain.handle("ciiboardf:lan-start", () => getLan().start());

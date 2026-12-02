@@ -1,6 +1,6 @@
 {
   "name": "ciiboardf",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ciiboardf Windows desktop island prototype",
   "main": "main.cjs",
   "license": "UNLICENSED",
@@ -37,7 +37,9 @@
       "target": [
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },

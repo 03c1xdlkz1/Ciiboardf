@@ -23,12 +23,12 @@ npm test
 npm run build:win
 ```
 
-The portable x64 executable is written to `release/Ciiboardf-1.0.0-Windows-x64.exe`.
+The portable x64 executable is written to `release/Ciiboardf-<version>-Windows-x64.exe`.
 
 ## Working features
 
 - Play local audio files and optionally load timestamped `.lrc` lyrics.
-- Switch between dashboard and an always-on-top floating island.
+- Switch between dashboard and a compact, top-centered always-on-top island that expands on hover or click.
 - Capture a real desktop region, annotate it, and save it as PNG.
 - Opt in to text-only clipboard monitoring. History stays in memory and clears when the app closes.
 - Discover other Ciiboardf instances on a private IPv4 LAN, send text/files directly, and create six-digit, ten-minute LAN share codes. The receiver chooses where to save incoming files.

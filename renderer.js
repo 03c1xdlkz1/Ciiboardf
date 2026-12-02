@@ -77,12 +77,50 @@ document.querySelectorAll("[data-window]").forEach(button => {
 });
 function setWindowMode(mode) {
   currentWindowMode = mode;
-  document.body.classList.toggle("island-mode", mode === "island" || mode === "island-keyboard");
+  const inIsland = mode === "island" || mode === "island-expanded" || mode === "island-keyboard";
+  const expanded = mode === "island-expanded" || mode === "island-keyboard";
+  document.documentElement.classList.toggle("island-mode", inIsland);
+  document.body.classList.toggle("island-mode", inIsland);
+  document.body.classList.toggle("island-expanded", expanded);
   document.body.classList.toggle("keyboard-mode", mode === "island-keyboard");
+  const expandButton = document.getElementById("toggleIslandExpanded");
+  expandButton.textContent = expanded ? "⌃" : "⌄";
+  expandButton.setAttribute("aria-expanded", String(expanded));
+  expandButton.setAttribute("aria-label", expanded ? "Collapse island" : "Expand island");
 }
+const floatingIsland = document.getElementById("floatingIsland");
 document.getElementById("toggleIsland").addEventListener("click", async () => {
   try { setWindowMode(await appApi.windowAction("island")); }
   catch (error) { showToast(`Couldn't open floating island: ${error.message}`); }
+});
+document.getElementById("toggleIslandExpanded").addEventListener("click", async () => {
+  try {
+    setWindowMode(await appApi.windowAction(currentWindowMode === "island" ? "island-expand" : "island-collapse"));
+  } catch (error) {
+    showToast(`Couldn't resize floating island: ${error.message}`);
+  }
+});
+let islandCollapseTimer;
+let islandPointerInside = false;
+function scheduleIslandCollapse() {
+  clearTimeout(islandCollapseTimer);
+  islandCollapseTimer = setTimeout(() => {
+    if (floatingIsland.matches(":hover") || currentWindowMode !== "island-expanded") return;
+    appApi.windowAction("island-collapse").then(setWindowMode).catch(error => showToast(`Couldn't collapse floating island: ${error.message}`));
+  }, 900);
+}
+floatingIsland.addEventListener("pointerenter", () => {
+  islandPointerInside = true;
+  clearTimeout(islandCollapseTimer);
+  if (currentWindowMode !== "island") return;
+  appApi.windowAction("island-expand").then(mode => {
+    setWindowMode(mode);
+    if (!islandPointerInside) scheduleIslandCollapse();
+  }).catch(error => showToast(`Couldn't expand floating island: ${error.message}`));
+});
+floatingIsland.addEventListener("pointerleave", () => {
+  islandPointerInside = false;
+  if (currentWindowMode === "island" || currentWindowMode === "island-expanded") scheduleIslandCollapse();
 });
 document.getElementById("expandIsland").addEventListener("click", async () => {
   virtualKeyboard.classList.remove("open");
@@ -106,7 +144,6 @@ if (localStorage.getItem("ciiboardf-theme") === "light") {
 }
 const audioTheme = document.getElementById("visualizerTheme");
 const islandSkin = document.getElementById("islandSkin");
-const floatingIsland = document.getElementById("floatingIsland");
 audioTheme.value = localStorage.getItem("ciiboardf-audio-theme") || "neon";
 islandSkin.value = localStorage.getItem("ciiboardf-island-skin") || "crystal";
 floatingIsland.dataset.theme = audioTheme.value;
@@ -997,7 +1034,7 @@ function toggleKeyboard(force) {
   const shouldOpen = force ?? !virtualKeyboard.classList.contains("open");
   virtualKeyboard.classList.toggle("open", shouldOpen);
   virtualKeyboard.setAttribute("aria-hidden", String(!shouldOpen));
-  if (currentWindowMode === "island" || currentWindowMode === "island-keyboard") {
+  if (currentWindowMode.startsWith("island")) {
     appApi.windowAction(shouldOpen ? "keyboard-open" : "keyboard-close").then(setWindowMode).catch(error => showToast(`Keyboard window failed: ${error.message}`));
   }
 }
