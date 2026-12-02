@@ -6,11 +6,16 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
+    "test": "node --test",
     "build:win": "electron-builder --win portable --x64"
   },
   "devDependencies": {
     "electron": "^45.6.0",
     "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.10",
+    "tar": "8.0.5"
   },
   "build": {
     "appId": "com.ciiboardf.desktop",
@@ -22,6 +27,7 @@
     "files": [
       "main.cjs",
       "preload.cjs",
+      "lan.cjs",
       "index.html",
       "renderer.js",
       "styles.css",
